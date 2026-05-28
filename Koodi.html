@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kääntäjä</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      margin-bottom: 10px;
+    }
+    .box {
+      margin-bottom: 20px;
+    }
+    button, select {
+      padding: 10px;
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>KÄÄNTÄJÄ</h1>
+
+  <button onclick="toggleMode()">Vaihda kentät 🔄</button>
+  
+  <a href="Salainen.html">
+    <button style="position:absolute; top:20px; right:20px; padding:10px 14px; font-size:16px; cursor:pointer;">⬅️ Takaisin</button>
+  </a>
+
+  <br>
+
+  <label>Valitse kieli:</label>
+  <select id="languageSelect" onchange="changeLanguage()">
+    <option value="lang1">Vorthan</option>
+    <option value="lang2">Tharvok</option>
+    <option value="lang3">Morsetus</option>
+	<option value="lang4">Xyrell</option>
+	<option value="lang5">Emojian</option>
+	<option value="lang6">Florin</option>
+	<option value="lang7">Krythar</option>
+	<option value="lang8">Zyphor</option>
+	<option value="lang9">Gravith</option>
+	<option value="lang10">Neonex</option>
+	<option value="lang11">Sylvara</option>
+	
+  </select>
+
+  <div class="box">
+    <h2 id="inputLabel">Kirjoita normaali teksti</h2>
+    <textarea id="input"></textarea>
+  </div>
+
+  <div class="box">
+    <h2 id="outputLabel">Käännös valittuun kieleen</h2>
+    <textarea id="output" readonly></textarea>
+  </div>
+
+  <script>
+    // ERI SALAKIELET
+    const languages = {
+      lang1: {
+      "A": "-", "B": "I", "C": "+", "D": "X", "E": "[]",
+	  "F": "O", "G": "/_|", "H": "/", "I": "|", "J": "∧",
+	  "K": "V", "L": "(", "M": ")", "N": "L", "O": "7",
+	  "P": "[X]", "Q": "[+]", "R": "[I]", "S": "[-]", "T": "[O]",
+	  "U": "[/]", "V": "[|]", "W": "[∧]", "X": "[V]", "Y": "(-)", "Z": "*", "-": "↔"
+      },
+      lang2: {
+        "A": "ᚨ", "B": "ᛒ", "C": "ᚴ", "D": "ᛞ", "E": "ᛖ",
+        "F": "ᚠ", "G": "ᚷ", "H": "ᚺ", "I": "ᛁ", "J": "ᛁ",
+        "K": "ᚴ", "L": "ᛚ", "M": "ᛗ", "N": "ᚾ", "O": "ᚨ´",
+        "P": "ᛈ", "Q": "ᚴᚢ", "R": "ᚱ", "S": "ᛋ", "T": "ᛏ",
+        "U": "ᚢ", "V": "ᚢ", "W": "ᚹ", "X": "ᛉ", "Y": "M", "Z": "ᛦ",
+		"0 ":"᛫","1":"ᛁ ","2":"ᛁᛁ ","3":"ᛁᛁᛁ ","4":"ᚴ ","5":"ᚴᛁ ","6":"ᚴᛁᛁ ","7":"ᚴᛁᛁᛁ ","8":"ᚴᚴ ","9":"ᚴᚴᛁ ",
+      },
+      lang3: {
+		"A":"·–","B":"–···","C":"–·–·","D":"–··","E":"·","F":"··–·","G":"––·",
+		"H":"····","I":"··","J":"·–––","K":"–·–","L":"·–··","M":"––","N":"–·",
+		"O":"–––","P":"·––·","Q":"––·–","R":"·–·","S":"···","T":"–","U":"··–",
+		"V":"···–","W":"·––","X":"–··–","Y":"–·––","Z":"––··"," ":" / "
+      },
+	  lang4: {
+		"A":"ꙮ","B":"Ӝ","C":"Ꚙ","D":"Ɇ","E":"Ɇ̷","F":"Ꝼ","G":"Ǥ",
+		"H":"Ꜧ","I":"ꟾ","J":"Ɉ","K":"Ꝁ","L":"Ⱡ","M":"ᛖᛖ","N":"И",
+		"O":"⊙","P":"Ꝑ","Q":"Ɋ","R":"Ꝛ","S":"Ꙅ","T":"Ŧ","U":"Ʉ",
+		"V":"Ꝟ","W":"Ѡ","X":"Ӿ","Y":"¥","Z":"Ƶ"
+      },
+	  lang5: {
+		"A":"🍎","B":"🐻","C":"🐱","D":"🐶","E":"🦅","F":"🔥","G":"👻",
+		"H":"🏠","I":"🍦","J":"🧃","K":"🔑","L":"🦁","M":"🌙","N":"🧭",
+		"O":"🐙","P":"🧩","Q":"👑","R":"🤖","S":"⭐","T":"🌴","U":"☂️",
+		"V":"🎻","W":"🌊","X":"❌","Y":"🪀","Z":"⚡"," ":" "
+	  },
+	  lang6: {
+		"A":"𖧷","B":"𖦹","C":"𖦺","D":"𖧁","E":"𖦻","F":"𖦼","G":"𖦽",
+		"H":"𖦾","I":"𖦿","J":"𖧀","K":"𖧂","L":"𖧃","M":"𖧄","N":"𖧅",
+		"O":"𖧆","P":"𖧇","Q":"𖧈","R":"𖧉","S":"𖧊","T":"𖧋","U":"𖧌",
+		"V":"𖧍","W":"𖧎","X":"𖧏","Y":"𖧐","Z":"𖧑"," ":" "
+	  },
+	  lang7: {
+		"A":"⟠","B":"⌁","C":"⟡","D":"⎔","E":"⟢","F":"⌖","G":"⟣",
+		"H":"⟤","I":"⟦","J":"⟧","K":"⌬","L":"⟪","M":"⟫","N":"⌗",
+		"O":"◇","P":"⌂","Q":"⍟","R":"⎊","S":"⟟","T":"⌶","U":"⎋",
+		"V":"⎍","W":"⎎","X":"⌧","Y":"⍙","Z":"⍚","0":"⊘",
+		"1":"⟊","2":"⟋","3":"⟌","4":"⟍","5":"⟎","6":"⟏","7":"⟐","8":"⟑","9":"⟒"
+	  },
+	  lang8: {
+		"A":"@1","B":"|3","C":"(#","D":"|)","E":"&3","F":"|=","G":"(_+",
+		"H":"#-#","I":"!1","J":"_|","K":"|<","L":"|_","M":"/II/","N":"/I/",
+		"O":"0","P":"|*","Q":"0,","R":"|2","S":"$5","T":"+7","U":"|_|",
+		"V":"//","W":"/V/","X":"}{","Y":"`/","Z":">=","0":"O#",
+		"1":"I#","2":"Z#","3":"E#","4":"A#","5":"S#","6":"G#","7":"T#","8":"B#","9":"P#"," ":" "
+	  },
+	   lang9: {
+		"A":"ᚨ","B":"ᛒ","C":"ᚲ","D":"ᛞ","E":"ᛖ","F":"ᚠ","G":"ᚷ",
+		"H":"ᚺ","I":"ᛁ","J":"ᛃ","K":"ᚴ","L":"ᛚ","M":"ᛗ","N":"ᚾ",
+		"O":"ᛟ","P":"ᛈ","Q":"ᛩ","R":"ᚱ","S":"ᛊ","T":"ᛏ","U":"ᚢ",
+		"V":"ᚡ","W":"ᚹ","X":"ᛪ","Y":"ᛦ","Z":"ᛉ",
+		"0":"᛫","1":"ᛁ","2":"ᛁᛁ","3":"ᛁᛁᛁ","4":"ᚴ",
+		"5":"ᚴᛁ","6":"ᚴᛁᛁ","7":"ᚴᛁᛁᛁ","8":"ᚴᚴ","9":"ᚴᚴᛁ",
+		" ":" "
+	  },
+	  lang10: {
+		"A":"@1","B":"|3","C":"(#","D":"|)","E":"3#","F":"|=","G":"9+",
+		"H":"#H","I":"!","J":"_|","K":"|<","L":"1_","M":"^^",
+		"N":"|\\|","O":"0","P":"|*","Q":"0,","R":"12","S":"$",
+		"T":"+","U":"|_|","V":"\\/","W":"VV","X":"%","Y":"'/","Z":"2>",
+		"0":"O#","1":"I#","2":"Z#","3":"E#","4":"A#",
+		"5":"S#","6":"G#","7":"T#","8":"B#","9":"P#",
+		" ":"_"
+	  },
+	  lang11: {
+		"A":"ᚠ","B":"ᚢ","C":"ᚦ","D":"ᚨ","E":"ᚱ","F":"ᚲ","G":"ᚷ",
+		"H":"ᚹ","I":"ᚺ","J":"ᚾ","K":"ᛁ","L":"ᛃ","M":"ᛇ","N":"ᛈ",
+		"O":"ᛉ","P":"ᛋ","Q":"ᛏ","R":"ᛒ","S":"ᛖ","T":"ᛗ","U":"ᛚ",
+		"V":"ᛜ","W":"ᛞ","X":"ᛟ","Y":"ᛠ","Z":"ᛡ",
+		"0":"⟐","1":"⟡","2":"⟢","3":"⟣","4":"⟤",
+		"5":"⟥","6":"⟦","7":"⟧","8":"⟨","9":"⟩",
+		" ":" "
+	  }
+    };
+
+    let currentDictionary = languages.lang1;
+    let reverseDictionary = {};
+    let reverseMode = false;
+
+    function buildReverse() {
+      reverseDictionary = {};
+      for (let key in currentDictionary) {
+        reverseDictionary[currentDictionary[key]] = key;
+      }
+    }
+
+    function convertNormal(text) {
+      return text.toUpperCase().split("").map(c => currentDictionary[c] || c).join("");
+    }
+
+    function convertReverse(text) {
+      let result = "";
+      let i = 0;
+
+      const codes = Object.keys(reverseDictionary)
+        .sort((a, b) => b.length - a.length);
+
+      while (i < text.length) {
+        let matched = false;
+
+        for (let code of codes) {
+          if (text.substring(i, i + code.length) === code) {
+            result += reverseDictionary[code];
+            i += code.length;
+            matched = true;
+            break;
+          }
+        }
+
+        if (!matched) {
+          result += text[i];
+          i++;
+        }
+      }
+
+      return result;
+    }
+
+    const input = document.getElementById("input");
+    const output = document.getElementById("output");
+    const inputLabel = document.getElementById("inputLabel");
+    const outputLabel = document.getElementById("outputLabel");
+
+    input.addEventListener("input", update);
+
+    function update() {
+      if (!reverseMode) {
+        output.value = convertNormal(input.value);
+      } else {
+        output.value = convertReverse(input.value);
+      }
+    }
+
+    function toggleMode() {
+      reverseMode = !reverseMode;
+      input.value = "";
+      output.value = "";
+
+      if (reverseMode) {
+        inputLabel.textContent = "Kirjoita valitulla kielellä";
+        outputLabel.textContent = "Käännös normaaliin tekstiin";
+      } else {
+        inputLabel.textContent = "Kirjoita normaali teksti";
+        outputLabel.textContent = "Käännös valittuun kieleen";
+      }
+    }
+
+    function changeLanguage() {
+      const selected = document.getElementById("languageSelect").value;
+      currentDictionary = languages[selected];
+      buildReverse();
+      update();
+    }
+
+    // alustus
+    buildReverse();
+  </script>
+
+</body>
+</html>

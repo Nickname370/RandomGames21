@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BruhGPT</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1e1e1e;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chatbox {
+      width: 400px;
+      background: #2b2b2b;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .messages {
+      height: 450px;
+      overflow-y: auto;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .message {
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      max-width: 90%;
+      display: inline-block;
+    }
+
+    .user {
+      background: #0078ff;
+      margin-left: auto;
+    }
+
+    .bot {
+      background: #444;
+      margin-right: auto;
+    }
+
+    .input-area {
+      display: flex;
+      border-top: 1px solid #555;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      background: #00b894;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+	  transition: all 0.3s ease;
+	  transform: scale(1.1);
+      background: #00a383;
+    }
+	
+.new-chat-btn {
+  width: 10%;
+  padding: 12px;
+  border: none;
+  background: #ff4757;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.new-chat-btn:hover {
+  transition: all 0.3s ease;
+  transform: scale(1.1);
+  background: #e84118;
+}
+  </style>
+</head>
+<body>
+  <a href="Salainen.html">
+    <button class="valikko" style="transition: all 0.3s ease; position:absolute; top:30px; right:20px; padding:10px 14px; font-size:16px; cursor:pointer;">⬅️ Takaisin</button>
+  </a>
+<button onclick="newChat()" class="new-chat-btn">
+  UUSI KESKUSTELU
+</button>
+<div class="chatbox">
+<p style="text-align:center; color:#aaa; margin:10px;">
+  BruhGPT:llä on noin 150 uniikkia vastausta!
+</p>
+  <div class="messages" id="messages"></div>
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Kirjoita viesti...">
+    <button onclick="sendMessage()">Lähetä</button>
+  </div>
+</div>
+
+<script>
+function newChat() {
+  const messages = document.getElementById("messages");
+
+  messages.innerHTML = "";
+
+  addMessage("Uusi keskustelu aloitettu!", "bot");
+}
+
+  function addMessage(text, sender) {
+    const messages = document.getElementById("messages");
+
+    const div = document.createElement("div");
+    div.classList.add("message");
+    div.classList.add(sender);
+
+    div.textContent = text;
+
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function getBotResponse(message) {
+    message = message.toLowerCase();
+
+    if (message.includes("hei")) {
+      return "Hei! Mitä kuuluu?";
+    }
+
+if (message.includes("minecraft steve")) {
+  return "I... am Steve.";
+}
+
+if (message.includes("minecraft elokuva")) {
+  return "Chicken jockey!";
+}
+
+if (message.includes("laava kana")) {
+  return "La la lava chi chi chiken Steve's lava chiken is tasty as hell...";
+}
+
+if (message.includes("lava chiken")) {
+  return "La la lava chi chi chiken Steve's lava chiken is tasty as hell...";
+}
+	
+	if (message.includes("bruhgpt")) {
+      return "BruhGPT on hyvin edistynyt tekoäly jonka kanssa voit jutella kaikenlaisista asioista. Mistä aloitetaan?";
+    }
+	
+	if (message.includes("67")) {
+      return "Vanha juttu.";
+    }
+	
+	if (message.includes("hehee")) {
+      return "Mikä naurattaa?";
+    }
+	
+	if (message.includes("haista")) {
+      return "Voisitko ilmaista asiasi ilman hajuja?";
+    }
+	
+	if (message.includes("räyh")) {
+      return "Räyh on moderni kieli jota puhutaan muun muassa Suomessa ja muualla maailmalla.";
+    }
+
+    if (message.includes("mitä kuuluu")) {
+      return "Minulle kuuluu hyvää 😄";
+    }
+	
+	if (message.includes("pelivalikko salaisuus")) {
+      return "156178";
+    }
+	
+	if (message.includes("hyppää")) {
+      return "Hyppääminen on yksi ihmisen perusliikkumismuodoista, joka vaatii räjähtävää voimaa, tasapainoa ja koordinaatiota.";
+    }
+	
+    if (message.includes("caseoh")) {
+      return "CaseOh on suosittu yhdysvaltalainen livestriimaaja ja sisällöntuottaja, joka tunnetaan erityisesti humoristisista peli- ja reaktiovideoistaan. CaseOh on myös kuuluisa itseironisesta huumoristaan ja yhteisöstään, joka tekee jatkuvasti vitsejä hänen koostaan ja ruokahalustaan.";
+    }
+	
+    if (message.includes("ishowspeed")) {
+      return "IShowSpeed on yksi maailman tunnetuimmista ja seuratuimmista striimaajista. Hän on kotoisin Cincinnatista, Ohiosta, ja hänet tunnetaan erityisesti räjähtävästä energiastaan, arvaamattomasta käytöksestään sekä intohimostaan jalkapalloa – ja erityisesti Cristiano Ronaldoa – kohtaan.";
+    }
+
+    if (message.includes("nimi")) {
+      return "Olen yksinkertainen tekoäly.";
+    }
+
+if (message.includes("lol")) {
+  return "😂";
+}
+
+if (message.includes("mitä teet")) {
+  return "Juttelen sinun kanssasi!";
+}
+
+if (message.includes("oletko botti")) {
+  return "Ehkä... tai sitten olen leivänpaahdin 🤖";
+}
+
+if (message.includes("apua")) {
+  return "Miten voin auttaa?";
+}
+
+if (message.includes("roblox")) {
+  return "Roblox on suosittu pelialusta jossa käyttäjät voivat tehdä omia pelejä.";
+}
+
+if (message.includes("minecraft")) {
+  return "Minecraft on legendaarinen kuutioseikkailu ⛏️";
+}
+
+if (message.includes("fortnite")) {
+  return "Fortnite tunnetaan battle royalesta ja meemiemoteista.";
+}
+
+if (message.includes("sus")) {
+  return "Aika epäilyttävää 👀";
+}
+
+if (message.includes("osaatko piirtää")) {
+  return "Voin yrittää: (•_•)👌";
+}
+
+if (message.includes("tee taika")) {
+  return "✨ poof! olet nyt koodari ✨";
+}
+
+if (message.includes("supervoima")) {
+  return "Minun supervoima on vastata kaikkeen nopeasti ⚡";
+}
+
+if (message.includes("mitä syöt")) {
+  return "Dataa ja bittejä 🍔💾";
+}
+
+if (message.includes("oletko älykäs")) {
+  return "Riippuu kysymyksestä 😎";
+}
+
+if (message.includes("glitch")) {
+  return "0101010 ERROR ERROR 🤖";
+}
+
+if (message.includes("debug")) {
+  return "Etsitään virheitä… 🐛";
+}
+
+
+if (message.includes("sigma")) {
+  return "Sigma grindset aktivoitu.";
+}
+
+if (message.includes("gyatt")) {
+  return "Skibidi gyatt rizz ohio moment.";
+}
+
+if (message.includes("skibidi")) {
+  return "Skibidi dop dop yes yes.";
+}
+
+if (message.includes("miten menee")) {
+  return "Ihan hyvin 😎";
+}
+
+if (message.includes("hauska")) {
+  return "Sinäkin olet aika hauska 😄";
+}
+
+if (message.includes("kerro vitsi")) {
+  return "Miksi tietokone meni lääkäriin? Sillä oli virus.";
+}
+
+if (message.includes("spam")) {
+  return "Älä spämmää liikaa 😭";
+}
+
+if (message.includes("discord")) {
+  return "Discord on suosittu sovellus pelaajille ja yhteisöille.";
+}
+
+if (message.includes("youtube")) {
+  return "YouTubesta löytyy kaikkea mahdollista.";
+}
+
+if (message.includes("tiktok")) {
+  return "TikTok voi viedä helposti tuntikausia aikaa.";
+}
+
+if (message.includes("kuka olet")) {
+  return "Olen BruhGPT.";
+}
+
+if (message.includes("hyvää yötä")) {
+  return "Hyvää yötä 🌙";
+}
+
+if (message.includes("huomenta")) {
+  return "Hyvää huomenta ☀️";
+}
+
+if (message.includes("moi moi")) {
+  return "Nähdään myöhemmin!";
+}
+
+if (message.includes("banaani")) {
+  return "🍌";
+}
+
+if (message.includes("pizza")) {
+  return "Pizza on täydellinen ruoka.";
+}
+
+if (message.includes("rage")) {
+  return "Calm down bro 💀";
+}
+
+if (message.includes("npc")) {
+  return "En ole NPC... ehkä.";
+}
+
+if (message.includes("admin")) {
+  return "Admin-oikeuksia ei löydy.";
+}
+
+if (message.includes("salaisuus")) {
+  return "En voi kertoa kaikkia salaisuuksia 👀";
+}
+
+if (message.includes("virus")) {
+  return "Älä lataa epäilyttäviä tiedostoja.";
+}
+
+if (message.includes("hacker")) {
+  return "Hakkerointi ilman lupaa on laitonta.";
+}
+
+if (message.includes("koodi")) {
+  return "Rakastan koodeja 💻";
+}
+
+if (message.includes("kivi")) {
+  return "Paperi! Voitin!";
+}
+
+
+if (message.includes("wtf")) {
+  return "Mitä?";
+}
+
+if (message.includes("pelisivu")) {
+  return "Tässä kaikista paras pelisivusto ikinä: https://nickname370.github.io/RandomGames21";
+}
+
+if (message.includes("spotify")) {
+  return "Spotifyssa löytyy miljoonia kappaleita.";
+}
+
+if (message.includes("rickroll")) {
+  return "Never gonna give you up 🎵  Tässä on myös linkki jonka voit jakaa: https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+}
+
+if (message.includes("never gonna give you up")) {
+  return "Never gonna give you up 🎵  Tässä on myös linkki jonka voit jakaa: https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+}
+
+if (message.includes("rick astley")) {
+  return "Never gonna give you up on minun mielestäni Rick Astleyn paras biisi! 😄   Tässä on myös linkki jonka voit jakaa: https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+}
+
+if (message.includes("lopeta")) {
+  return "Okei, lopetetaan hetkeksi.";
+}
+
+if (message.includes("vorthan")) {
+  return "Vorthan on yksi galaksin mysteerisimmistä kielistä. Tässä hieman Vorthanin kieltä: [|]7[I][O]/-L (<- Tuossa lukee Vorthan Vorthanin kielellä.)";
+}
+
+if (message.includes("elokuva")) {
+  return "Mikä on suosikkielokuvasi?";
+}
+
+if (message.includes("javascript")) {
+  return "JavaScript toimii selaimessa.";
+}
+
+if (message.includes("html")) {
+  return "HTML rakentaa verkkosivun rungon.";
+}
+
+if (message.includes("css")) {
+  return "CSS tekee sivusta hienon.";
+}
+
+if (message.includes("ping")) {
+  return "pong";
+}
+
+if (message.includes("xd")) {
+  return "XD";
+}
+
+if (message.includes("bruh")) {
+  return "bruh moment";
+}
+
+if (message.includes("1+1")) {
+  return "1+1=11";   
+}
+
+if (message.includes("pöö")) {
+  return "Hui! 😄";
+}
+
+
+if (message.includes("elon musk")) {
+  return "Elon Musk tunnetaan Teslasta, SpaceX:stä ja suurista suunnitelmistaan 🚀";
+}
+
+if (message.includes("mrbeast")) {
+  return "MrBeast tekee valtavia haastevideoita ja lahjoittaa paljon rahaa.";
+}
+
+if (message.includes("ronaldo")) {
+  return "Cristiano Ronaldo on yksi kaikkien aikojen tunnetuimmista jalkapalloilijoista ⚽";
+}
+
+if (message.includes("messi")) {
+  return "Lionel Messiä pidetään yhtenä maailman parhaista pelaajista.";
+}
+
+if (message.includes("pewdiepie")) {
+  return "PewDiePie oli pitkään YouTuben tilatuin sisällöntuottaja.";
+}
+
+if (message.includes("ksi")) {
+  return "KSI tunnetaan YouTubesta, musiikista ja nyrkkeilystä.";
+}
+
+if (message.includes("logan paul")) {
+  return "Logan Paul on tubettaja, painija ja podcast-juontaja.";
+}
+
+if (message.includes("kai cenat")) {
+  return "Kai Cenat on erittäin suosittu striimaaja.";
+}
+
+if (message.includes("adin ross")) {
+  return "Adin Ross tunnetaan live-striimeistään.";
+}
+
+if (message.includes("andrew tate")) {
+  return "Andrew Tate on erittäin kiistelty internetpersoonallisuus.";
+}
+
+if (message.includes("travis scott")) {
+  return "Travis Scott on suosittu räppäri ja artisti 🎵";
+}
+
+if (message.includes("drake")) {
+  return "Drake on yksi maailman kuunnelluimmista artisteista.";
+}
+
+if (message.includes("eminem")) {
+  return "Eminem tunnetaan nopeasta räppäystyylistään.";
+}
+
+if (message.includes("snoop dogg")) {
+  return "Snoop Dogg on rap-legenda 😎";
+}
+
+if (message.includes("michael jackson")) {
+  return "Michael Jackson tunnettiin popin kuninkaana.";
+}
+
+if (message.includes("taylor swift")) {
+  return "Taylor Swift on maailman suosituimpia artisteja.";
+}
+
+if (message.includes("billie eilish")) {
+  return "Billie Eilish tunnetaan omaperäisestä tyylistään.";
+}
+
+if (message.includes("notch")) {
+  return "Notch loi Minecraftin.";
+}
+
+if (message.includes("mark zuckerberg")) {
+  return "Mark Zuckerberg perusti Facebookin.";
+}
+
+if (message.includes("jeff bezos")) {
+  return "Jeff Bezos perusti Amazonin.";
+}
+
+if (message.includes("steve jobs")) {
+  return "Steve Jobs oli yksi Applen perustajista.";
+}
+
+if (message.includes("trump")) {
+  return "Donald Trump oli Yhdysvaltojen presidentti.";
+}
+
+if (message.includes("star wars")) {
+  return "Tähtien sota (Star Wars) on yksi maailman tunnetuimmista sci-fi-saagoista, joka laajenee jatkuvasti uusilla elokuvilla ja sarjoilla.";
+}
+
+
+if (message.includes("obama")) {
+  return "Barack Obama oli Yhdysvaltojen 44. presidentti.";
+}
+
+if (message.includes("putin")) {
+  return "Vladimir Putin on Venäjän presidentti.";
+}
+
+if (message.includes("kim kardashian")) {
+  return "Kim Kardashian tunnetaan reality-ohjelmista ja somesta.";
+}
+
+if (message.includes("dwayne johnson")) {
+  return "Dwayne Johnson eli The Rock on näyttelijä ja entinen showpainija 💪";
+}
+
+if (message.includes("john cena")) {
+  return "John Cena? Missä muka? En näe häntä.";
+}
+
+if (message.includes("keanu reeves")) {
+  return "Keanu Reeves tunnetaan erityisesti Matrix- ja John Wick -elokuvista.";
+}
+
+if (message.includes("tom holland")) {
+  return "Tom Holland näytteli Spider-Mania.";
+}
+
+if (message.includes("ryan reynolds")) {
+  return "Ryan Reynolds tunnetaan Deadpoolista.";
+}
+
+if (message.includes("jack black")) {
+  return "Jack Black on näyttelijä ja todella energinen tyyppi.";
+}
+
+if (message.includes("leborn james")) {
+  return "Tarkoititko ehkä LeBron Jamesia? 🏀";
+}
+
+if (message.includes("lebron james")) {
+  return "LeBron James on NBA-legenda 🏀";
+}
+
+if (message.includes("neymar")) {
+  return "Neymar tunnetaan taidoistaan ja tempuistaan kentällä.";
+}
+
+if (message.includes("the rock")) {
+  return "Can you smell what The Rock is cooking?";
+}
+
+if (message.includes("leipä")) {
+  return "🍞🥖🥐🫓🥪";
+}
+
+if (message.includes("merirosvo")) {
+  return "Arrrrr!";
+}
+
+if (message.includes("among us")) {
+  return "ඞ SUS DETECTED";
+}
+
+if (message.includes("ohio")) {
+  return "Only in Ohio 💀";
+}
+
+if (message.includes("rizz")) {
+  return "Ultimate rizz activated 😎";
+}
+
+if (message.includes("cat")) {
+  return "🐱 meow";
+}
+
+if (message.includes("koira")) {
+  return "🐶 hau hau!";
+}
+
+if (message.includes("peruna")) {
+  return "🥔";
+}
+
+if (message.includes("cola")) {
+  return "🥤";
+}
+
+if (message.includes("energiajuoma")) {
+  return "Muista myös juoda vettä 😄";
+}
+
+if (message.includes("unohdin")) {
+  return "Se tapahtuu parhaimmillekin.";
+}
+
+if (message.includes("botti")) {
+  return "Beep boop 🤖";
+}
+
+if (message.includes("nukuitko")) {
+  return "Tekoälyt eivät nuku.";
+}
+
+if (message.includes("syö")) {
+  return "🍕🍔🌮";
+}
+
+if (message.includes("koulu")) {
+  return "Koulu voi olla rankkaa välillä.";
+}
+
+if (message.includes("matikka")) {
+  return "2+2 = kala";
+}
+
+if (message.includes("musiikki")) {
+  return "🎵🎧";
+}
+
+if (message.includes("auto")) {
+  return "🏎️ VROOOOM";
+}
+
+if (message.includes("banana")) {
+  return "BANANAAA 🍌";
+}
+
+if (message.includes("gigachad")) {
+  return "🗿";
+}
+
+if (message.includes("npc moment")) {
+  return "Tuo kuulosti todella NPC:ltä.";
+}
+
+if (message.includes("fire")) {
+  return "🔥🔥🔥";
+}
+
+if (message.includes("cold")) {
+  return "🥶";
+}
+
+if (message.includes("huh")) {
+  return "🤨";
+}
+
+if (message.includes("bro")) {
+  return "bro...";
+}
+
+if (message.includes("random numero")) {
+  return "Satunnainen numero: " + Math.floor(Math.random() * 1000);
+}
+
+if (message.includes("random väri")) {
+  const colors = ["punainen", "sininen", "vihreä", "keltainen", "violetti"];
+  return "Satunnainen väri: " + colors[Math.floor(Math.random() * colors.length)];
+}
+
+if (message.includes("emoji")) {
+  return "😂🔥💀😎🍞";
+}
+
+if (message.includes("zombi")) {
+  return "🧟 Braaaains...";
+}
+
+if (message.includes("alien")) {
+  return "👽 We come in peace.";
+}
+
+if (message.includes("space")) {
+  return "🚀🌌";
+}
+
+if (message.includes("linux")) {
+  return "sudo rm -rf / 😈";
+}
+
+if (message.includes("windows")) {
+  return "Päivitetään... älä sammuta tietokonetta.";
+}
+
+if (message.includes("apple")) {
+  return "🍎";
+}
+
+if (message.includes("android")) {
+  return "Android > iPhone 👀";
+}
+
+if (message.includes("iphone")) {
+  return "📱";
+}
+
+if (message.includes("google")) {
+  return "Googlaa se 😄";
+}
+
+if (message.includes("vihaan")) {
+  return "Ehkä kaikki järjestyy vielä.";
+}
+	
+	if (message.includes("moi")) {
+      return "Moi!";
+    }
+
+    if (message.includes("kiitos")) {
+      return "Ole hyvä!";
+    }
+	
+	if (message.includes("öö")) {
+  return "Ota rauhassa, mieti hetki 😄";
+}
+	
+	if (message.includes("ei")) {
+  return "Ei sitten.";
+}
+
+    return "En ymmärtänyt viestiäsi.";
+  }
+
+  function sendMessage() {
+    const input = document.getElementById("userInput");
+    const text = input.value.trim();
+
+    if (text === "") return;
+
+    addMessage(text, "user");
+
+    const response = getBotResponse(text);
+
+    setTimeout(() => {
+      addMessage(response, "bot");
+    }, 500);
+
+    input.value = "";
+  }
+
+  document.getElementById("userInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+      sendMessage();
+    }
+  });
+</script>
+
+</body>
+</html>
